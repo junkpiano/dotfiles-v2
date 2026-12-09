@@ -12,11 +12,11 @@ GPG_TTY=$(tty); export GPG_TTY
 
 path_prepend() { [[ -d "$1" && ":$PATH:" != *":$1:"* ]] && PATH="$1:$PATH"; }
 for f in "$HOME/.local/bin" "$HOME/bin" "$HOME/.bun/bin" "$HOME/.opencode/bin"; do path_prepend "$f"; done
+if [[ -d /opt/zerobrew/bin ]]; then   # zerobrew on macOS only; its installer's rc block is not kept (see README)
+  export ZEROBREW_PREFIX=/opt/zerobrew
+  path_prepend "$ZEROBREW_PREFIX/sbin"; path_prepend "$ZEROBREW_PREFIX/bin"
+fi
 export PATH
-
-for f in /opt/homebrew/bin/brew /usr/local/bin/brew; do   # Homebrew on macOS only (Apple silicon, Intel)
-  if [[ -x "$f" ]]; then eval "$("$f" shellenv)"; break; fi
-done
 
 # --- history: big, shared across terminals, with timestamps ---
 HISTSIZE=50000 HISTFILESIZE=100000
@@ -30,13 +30,13 @@ if [[ -o emacs || -o vi ]]; then bind 'set completion-ignore-case on' 'set show-
 # --- completion ---
 if ! shopt -oq posix; then
   for f in /usr/share/bash-completion/bash_completion /etc/bash_completion \
-           "${HOMEBREW_PREFIX:-/nonexistent}/etc/profile.d/bash_completion.sh"; do
+           "${ZEROBREW_PREFIX:-/nonexistent}/etc/profile.d/bash_completion.sh"; do
     if [[ -r "$f" ]]; then . "$f"; break; fi
   done
 fi
 
 # --- prompt: host:dir (branch*=) $   (exit status in red when non-zero) ---
-for f in /usr/lib/git-core/git-sh-prompt "${HOMEBREW_PREFIX:-/nonexistent}/etc/bash_completion.d/git-prompt.sh"; do
+for f in /usr/lib/git-core/git-sh-prompt "${ZEROBREW_PREFIX:-/nonexistent}/etc/bash_completion.d/git-prompt.sh"; do
   if [[ -r "$f" ]]; then . "$f"; break; fi
 done
 unset f
@@ -96,3 +96,7 @@ gship() { local n="${1:-}" u sha b; [[ "$n" =~ ^[0-9]+$ ]] || { echo "usage: gsh
 # --- per-machine: aliases, then private overrides (neither is in this repo) ---
 if [[ -r "$HOME/.bash_aliases" ]]; then . "$HOME/.bash_aliases"; fi
 if [[ -r "$HOME/.bashrc.local" ]]; then . "$HOME/.bashrc.local"; fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/yusuke/.local/bin:$PATH"

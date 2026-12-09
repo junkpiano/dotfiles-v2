@@ -9,18 +9,22 @@ still fully set up on macOS too, since both rc files are linked on every machine
 The bash and Emacs setups expect these tools. `bashrc` skips a tool that is missing, so nothing
 breaks, but the feature in the second column needs it.
 
-| Tool | Used for | Debian / Ubuntu | macOS (Homebrew) |
+| Tool | Used for | Debian / Ubuntu | macOS (zerobrew) |
 |------|----------|-----------------|------------------|
-| git | everything; the branch in the prompt (`git-sh-prompt`) | `sudo apt install git` | `brew install git` (the prompt script comes with it) |
+| git | everything; the branch in the prompt (`git-sh-prompt`) | `sudo apt install git` | `zb install git` (the prompt script comes with it) |
 | bash-completion | Tab completion, branch names after `gco` | `sudo apt install bash-completion` | N/A: zsh, the default shell on macOS, has its own completion |
-| fzf | Ctrl-R history, Ctrl-T files, Alt-C dirs; `gf` | `sudo apt install fzf` | `brew install fzf` |
-| tig | browsing history; `gpr` (falls back to `git log -p`) | `sudo apt install tig` | `brew install tig` |
-| tea | Gitea from the shell: pull requests, issues, repositories; PR titles for `gsquash <n>` | release binary from gitea.com (see below) | `brew install tea` |
-| gh | GitHub from the shell; PR titles for `gsquash <n>` on GitHub remotes | GitHub's apt repository (see below), then `gh auth login` | `brew install gh`, then `gh auth login` |
-| mise | node and rust versions | `curl https://mise.run \| sh` | `brew install mise` |
-| Emacs 30 or later | `emacs/` (uses built-in `which-key`) | | `brew install --cask emacs-app` |
+| fzf | Ctrl-R history, Ctrl-T files, Alt-C dirs; `gf` | `sudo apt install fzf` | `zb install fzf` |
+| tig | browsing history; `gpr` (falls back to `git log -p`) | `sudo apt install tig` | `zb install tig` |
+| tea | Gitea from the shell: pull requests, issues, repositories; PR titles for `gsquash <n>` | release binary from gitea.com (see below) | `zb install tea` |
+| gh | GitHub from the shell; PR titles for `gsquash <n>` on GitHub remotes | GitHub's apt repository (see below), then `gh auth login` | `zb install gh`, then `gh auth login` |
+| mise | node and rust versions | `curl https://mise.run \| sh` | `zb install mise` |
+| Emacs 30 or later | `emacs/` (uses built-in `which-key`) | | the universal build from https://emacsformacosx.com (zerobrew has no casks) |
 | emacs-mozc-bin | Japanese input in Emacs (`C-\`) | `sudo apt install emacs-mozc-bin` | N/A |
-| Fonts | Ricty Diminished, Noto Sans Mono CJK JP, Noto Color Emoji (GUI Emacs only) | `sudo apt install fonts-ricty-diminished fonts-noto-cjk fonts-noto-color-emoji` | `brew install --cask font-ricty-diminished font-noto-sans-mono-cjk-jp` (emoji: the built-in Apple Color Emoji) |
+| Fonts | Ricty Diminished, Noto Sans Mono CJK JP, Noto Color Emoji (GUI Emacs only) | `sudo apt install fonts-ricty-diminished fonts-noto-cjk fonts-noto-color-emoji` | Ricty Diminished from https://github.com/edihbrandon/RictyDiminished and Noto Sans Mono CJK JP from https://github.com/notofonts/noto-cjk, into `~/Library/Fonts` (no casks; emoji: the built-in Apple Color Emoji) |
+
+On macOS, install zerobrew first with `curl -fsSL https://zerobrew.rs/install | bash`. It prefixes
+into `/opt/zerobrew` and puts `zb` in `~/.local/bin`; `zshrc` and `bashrc` already set up the PATH,
+so drop the `# >>> zerobrew >>>` block it appends to the linked rc file: `git -C <this repo> checkout -- zshrc bashrc`.
 
 All at once on Debian / Ubuntu:
 

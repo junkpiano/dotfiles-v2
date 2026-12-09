@@ -12,11 +12,11 @@ GPG_TTY=$(tty); export GPG_TTY
 
 path_prepend() { [[ -d "$1" && ":$PATH:" != *":$1:"* ]] && PATH="$1:$PATH"; }
 for f in "$HOME/.local/bin" "$HOME/bin" "$HOME/.bun/bin" "$HOME/.opencode/bin"; do path_prepend "$f"; done
+if [[ -d /opt/zerobrew/bin ]]; then   # zerobrew on macOS only; its installer's rc block is not kept (see README)
+  export ZEROBREW_PREFIX=/opt/zerobrew
+  path_prepend "$ZEROBREW_PREFIX/sbin"; path_prepend "$ZEROBREW_PREFIX/bin"
+fi
 export PATH
-
-for f in /opt/homebrew/bin/brew /usr/local/bin/brew; do   # Homebrew on macOS only (Apple silicon, Intel)
-  if [[ -x "$f" ]]; then eval "$("$f" shellenv)"; break; fi
-done
 
 # --- history: big, shared live across terminals, with timestamps ---
 HISTFILE="$HOME/.zsh_history"
@@ -37,7 +37,7 @@ if [[ -o emacs || -o vi ]]; then   # only with line editing (M-x shell runs zsh 
 fi
 
 # --- completion ---
-if [[ -n "$HOMEBREW_PREFIX" ]]; then fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath); fi
+if [[ -n "$ZEROBREW_PREFIX" ]]; then fpath=("$ZEROBREW_PREFIX/share/zsh/site-functions" $fpath); fi
 autoload -Uz compinit && compinit -C
 
 # --- prompt: host:dir (branch*=) $   (exit status in red when non-zero) ---
@@ -52,7 +52,7 @@ PROMPT='%F{cyan}%m%f:%F{blue}%~%f%F{yellow}${vcs_info_msg_0_}%f %(?..%F{red}%?%f
 # --- tools (each only if installed) ---
 command -v mise >/dev/null && eval "$(mise activate zsh)"
 if [[ -o emacs || -o vi ]]; then
-  for f in /usr/share/doc/fzf/examples/key-bindings.zsh "${HOMEBREW_PREFIX:-/nonexistent}/opt/fzf/shell/key-bindings.zsh"; do
+  for f in /usr/share/doc/fzf/examples/key-bindings.zsh "${ZEROBREW_PREFIX:-/nonexistent}/opt/fzf/shell/key-bindings.zsh"; do
     [[ -r "$f" ]] && { . "$f"; break; }
   done
 fi
@@ -97,3 +97,7 @@ gship() { local n="${1:-}" u sha b; [[ "$n" =~ ^[0-9]+$ ]] || { echo "usage: gsh
 # --- per-machine: aliases, then private overrides (neither is in this repo) ---
 if [[ -r "$HOME/.zsh_aliases" ]]; then . "$HOME/.zsh_aliases"; fi
 if [[ -r "$HOME/.zshrc.local" ]]; then . "$HOME/.zshrc.local"; fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/yusuke/.local/bin:$PATH"
