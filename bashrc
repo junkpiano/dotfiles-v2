@@ -35,7 +35,7 @@ if ! shopt -oq posix; then
   done
 fi
 
-# --- prompt: host:dir (branch*=) $   (exit status in red when non-zero) ---
+# --- prompt: host:dir (branch*=), then $ on its own line (exit status in red before it when non-zero) ---
 for f in /usr/lib/git-core/git-sh-prompt "${ZEROBREW_PREFIX:-/nonexistent}/etc/bash_completion.d/git-prompt.sh"; do
   if [[ -r "$f" ]]; then . "$f"; break; fi
 done
@@ -45,7 +45,7 @@ GIT_PS1_SHOWDIRTYSTATE=1 GIT_PS1_SHOWUPSTREAM=auto
 __prompt() {
   local status=$? branch=''
   declare -F __git_ps1 >/dev/null && branch=$(__git_ps1 ' (%s)')
-  PS1='\[\e[36m\]\h\[\e[0m\]:\[\e[34m\]\w\[\e[33m\]'"$branch"'\[\e[0m\] '
+  PS1='\[\e[36m\]\h\[\e[0m\]:\[\e[34m\]\w\[\e[33m\]'"$branch"'\[\e[0m\]\n'
   (( status != 0 )) && PS1+='\[\e[31m\]'"$status"'\[\e[0m\] '
   PS1+='\$ '
   history -a   # write each command right away, so other terminals can load it

@@ -40,14 +40,14 @@ fi
 if [[ -n "$ZEROBREW_PREFIX" ]]; then fpath=("$ZEROBREW_PREFIX/share/zsh/site-functions" $fpath); fi
 autoload -Uz compinit && compinit -C
 
-# --- prompt: host:dir (branch*=) $   (exit status in red when non-zero) ---
+# --- prompt: host:dir (branch*=), then $ on its own line (exit status in red before it when non-zero) ---
 autoload -Uz vcs_info
 zstyle ':vcs_info:*' check-for-changes true
 zstyle ':vcs_info:*' unstagedstr '*' stagedstr '+'
 zstyle ':vcs_info:git:*' formats ' (%b%c%u)'
 precmd() { vcs_info }
 setopt PROMPT_SUBST
-PROMPT='%F{cyan}%m%f:%F{blue}%~%f%F{yellow}${vcs_info_msg_0_}%f %(?..%F{red}%?%f )%# '
+PROMPT='%F{cyan}%m%f:%F{blue}%~%f%F{yellow}${vcs_info_msg_0_}%f'$'\n''%(?..%F{red}%?%f )%# '
 
 # --- tools (each only if installed) ---
 command -v mise >/dev/null && eval "$(mise activate zsh)"
