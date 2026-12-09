@@ -43,7 +43,7 @@ autoload -Uz compinit && compinit -C
 # --- prompt: host:dir (branch*=), then $ on its own line (exit status in red before it when non-zero) ---
 autoload -Uz vcs_info
 zstyle ':vcs_info:*' check-for-changes true
-zstyle ':vcs_info:*' unstagedstr '*' stagedstr '+'
+zstyle ':vcs_info:*' unstagedstr '*'; zstyle ':vcs_info:*' stagedstr '+'   # one style per zstyle call
 zstyle ':vcs_info:git:*' formats ' (%b%c%u)'
 precmd() { vcs_info }
 setopt PROMPT_SUBST
